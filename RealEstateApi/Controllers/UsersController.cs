@@ -13,11 +13,12 @@ namespace RealEstateApi.Controllers
     [ApiController]
     public class UsersController : ControllerBase
     {
-        ApiDbContext _dbContext = new ApiDbContext();
-        private IConfiguration _config;
+        private readonly ApiDbContext _dbContext;
+        private readonly IConfiguration _config;
 
-        public UsersController(IConfiguration config)
+        public UsersController(ApiDbContext dbContext, IConfiguration config)
         {
+            _dbContext = dbContext;
             _config = config;
         }
 

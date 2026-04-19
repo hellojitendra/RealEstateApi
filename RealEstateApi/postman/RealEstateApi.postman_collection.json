@@ -1,0 +1,92 @@
+{
+  "info": {
+    "name": "RealEstateApi",
+    "_postman_id": "b1a8f3b6-0000-0000-0000-000000000000",
+    "description": "Sample collection for RealEstateApi",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Register",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Test User\",\n  \"email\": \"test@example.com\",\n  \"phone\": \"1234567890\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:7275/api/Users/Register",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7275",
+          "path": [
+            "api",
+            "Users",
+            "Register"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Login",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"alice@example.com\",\n  \"password\": \"Password123!\"\n}"
+        },
+        "url": {
+          "raw": "https://localhost:7275/api/Users/Login",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7275",
+          "path": [
+            "api",
+            "Users",
+            "Login"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Get Categories",
+      "request": {
+        "method": "GET",
+        "header": [
+          {
+            "key": "Authorization",
+            "value": "Bearer {{jwt}}"
+          }
+        ],
+        "url": {
+          "raw": "https://localhost:7275/api/Categories",
+          "protocol": "https",
+          "host": [
+            "localhost"
+          ],
+          "port": "7275",
+          "path": [
+            "api",
+            "Categories"
+          ]
+        }
+      }
+    }
+  ]
+}

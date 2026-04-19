@@ -12,7 +12,12 @@ namespace RealEstateApi.Controllers
     [ApiController]
     public class PropertiesController : ControllerBase
     {
-        ApiDbContext _dbContext =new ApiDbContext();
+        private readonly ApiDbContext _dbContext;
+
+        public PropertiesController(ApiDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
 
         [HttpPost]
         [Authorize]
@@ -93,15 +98,8 @@ namespace RealEstateApi.Controllers
         [Authorize]
         public IActionResult GetProperties(int CategoryId)
         {
-          var propertiesResult =  _dbContext.Properties.Where(c=>c.CategoryId == CategoryId);
-            if (propertiesResult == null)
-            {
-                return NotFound();
-            }
-            else
-            {
-                return Ok(propertiesResult);
-            }
+            var propertiesResult =  _dbContext.Properties.Where(c=>c.CategoryId == CategoryId).ToList();
+            return Ok(propertiesResult);
         }
 
         [HttpGet("PropertyDetail")]
@@ -109,29 +107,16 @@ namespace RealEstateApi.Controllers
         public IActionResult GetPropertyDetail(int id)
         {
             var propertiesResult = _dbContext.Properties.FirstOrDefault(p=>p.Id==id);
-            if (propertiesResult == null)
-            {
-                return NotFound();
-            }
-            else
-            {
-                return Ok(propertiesResult);
-            }
+            if (propertiesResult == null) return NotFound();
+            return Ok(propertiesResult);
         }
 
         [HttpGet("TrendingProperties")]
         [Authorize]
         public IActionResult GetTrendingProperties()
         {
-            var propertiesResult = _dbContext.Properties.Where(p => p.IsTrending == true);
-            if (propertiesResult == null)
-            {
-                return NotFound();
-            }
-            else
-            {
-                return Ok(propertiesResult);
-            }
+            var propertiesResult = _dbContext.Properties.Where(p => p.IsTrending == true).ToList();
+            return Ok(propertiesResult);
         }
 
 
@@ -140,15 +125,8 @@ namespace RealEstateApi.Controllers
         public IActionResult GetSearchProperties(string address)
         {
             
-            var propertiesResult = _dbContext.Properties.Where(p => p.Address.Contains(address) && p.IsTrending==true);
-            if (propertiesResult == null)
-            {
-                return NotFound();
-            }
-            else
-            {
-                return Ok(propertiesResult);
-            }
+            var propertiesResult = _dbContext.Properties.Where(p => p.Address.Contains(address) && p.IsTrending==true).ToList();
+            return Ok(propertiesResult);
         }
     }
 }

@@ -10,7 +10,12 @@ namespace RealEstateApi.Controllers
     [ApiController]
     public class CategoriesController : ControllerBase
     {
-        ApiDbContext _dbContext =new ApiDbContext();
+        private readonly ApiDbContext _dbContext;
+
+        public CategoriesController(ApiDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
 
         [HttpGet]
         [Authorize]
